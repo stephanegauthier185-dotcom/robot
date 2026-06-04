@@ -1,0 +1,36 @@
+document.addEventListener("DOMContentLoaded", function () {
+    jQuery(document).ready(function($) {
+        $('#callback-form').on('submit', function(e) {
+            e.preventDefault();
+
+            var form = $(this);
+            var formData = form.serialize();
+
+            $.ajax({
+                type: 'POST',
+                url: '/wp-admin/admin-ajax.php',
+                data: {
+                    action: 'send_callback_request_ajax',
+                    name: $('#name').val(),
+                    phone: $('#phone').val()
+                },
+                success: function(response) {
+                    if (response === 'success') {
+                        form.hide();
+                        $('.modal-heading').hide();
+
+                        $('#success-message').show();
+
+                        setTimeout(function() {
+                            $('.show-modal').hide();
+                            $('#modal-overlay').hide();
+                          }, 2000);
+
+                    }
+                },
+                error: function(error) {
+                }
+            });
+        });
+    });
+});
